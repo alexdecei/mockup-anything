@@ -1,0 +1,14 @@
+{
+  "application": { "nom": "Exemple — Suivi des demandes", "code": "exemple", "langue": "fr" },
+  "plateformes": {
+    "desktop": { "actif": true, "viewport": [1440, 900] },
+    "mobile": { "actif": false, "viewport": [390, 844] }
+  },
+  "liberte": "extensions",
+  "variantes": { "simple": 1, "defaut": 2, "doute": 3, "max": 5 },
+  "accessibilite": { "referentiel": "WCAG 2.2 AA", "seuil_axe": ["serious", "critical"] },
+  "reference": { "depot_front": "", "stack": "", "branche": "", "url_recette": "" },
+  "liens": { "conceptions": "" },
+  "exposition": { "url_production": "", "url_branche": "" },
+  "lint": { "exclusions": [] }
+}

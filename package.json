@@ -1,0 +1,21 @@
+{
+  "name": "mockup-anything",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Harnais de maquettage HTML piloté par Claude Code : règles UX, sélecteur de directions, vérification automatique, skills.",
+  "type": "module",
+  "scripts": {
+    "setup": "npm install && npx playwright install chromium",
+    "check": "node harnais/tools/check.mjs",
+    "index": "node harnais/tools/build-index.mjs",
+    "serve": "node harnais/tools/serve.mjs",
+    "exemple": "node harnais/tools/check.mjs --projet harnais/exemple/projet harnais/exemple/projet/app harnais/exemple/projet/conceptions"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "playwright": "^1.65.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
