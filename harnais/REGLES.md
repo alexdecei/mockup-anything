@@ -57,7 +57,7 @@ Des maquettes HTML fidèles au logiciel réel et de bonne qualité UX, qui serve
   <section data-variant="document-dabord" data-variant-label="Document d'abord">…</section>
   ```
   Un élément commun à plusieurs directions : `data-variant="liste-dense document-dabord"`. Un élément sans `data-variant` est commun à toutes.
-- Le sélecteur (`harnais/assets/variants.js`) affiche les directions, bascule par `?v=<nom>`, par clic ou par `Alt+←/→`. Il est masqué à l'impression et en capture (`?capture=1`).
+- Le sélecteur (`harnais/assets/variants.js`) affiche les directions, bascule par `?v=<nom>`, par clic ou par les touches `[` et `]` (`N` pour les notes). Il est masqué à l'impression et en capture (`?capture=1`).
 
 ## 6. Annotations 🟠
 
