@@ -17,7 +17,8 @@
   },
   "accessibilite": {
     "referentiel": "WCAG 2.2 AA",
-    "seuil_axe": ["serious", "critical"]
+    "seuil_axe": ["serious", "critical"],
+    "exceptions": []
   },
   "reference": {
     "depot_front": "",

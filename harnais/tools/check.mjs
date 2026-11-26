@@ -32,6 +32,7 @@ const DEFAULT_CONFIG = {
 
 const defects = [];
 const shots = [];
+const knownIssues = [];
 const add = (fichier, type, message) => defects.push({ fichier, type, message });
 const rel = (p) => path.relative(ROOT, p).split(path.sep).join('/');
 
@@ -180,7 +181,10 @@ async function browserChecks(htmlFiles, config) {
         }
         if (AxeBuilder) {
           const res = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+          const exceptions = (config.accessibilite.exceptions || []).filter((x) => r === x.fichier || r.startsWith(String(x.fichier).replace(/\/$/, '') + '/'));
           for (const v of res.violations.filter((v) => seuil.has(v.impact))) {
+            const ex = exceptions.find((x) => x.regle === v.id);
+            if (ex) { knownIssues.push({ fichier: r, regle: v.id, raison: ex.raison }); continue; }
             once('accessibilite', `${label}${v.impact} · ${v.id} : ${v.help} (${v.nodes.length} élément(s), ex. ${v.nodes[0]?.target?.join(' ')})`);
           }
         }
@@ -200,11 +204,15 @@ async function report() {
   let md = `# Rapport de vérification — ${new Date().toISOString().slice(0, 16).replace('T', ' ')}\n\n`;
   md += defects.length ? `## ❌ ${defects.length} défaut(s)\n\n` : '## ✅ Aucun défaut détecté\n\n';
   for (const [f, list] of byFile) { md += `### ${f}\n` + list.map((d) => `- **${d.type}** — ${d.message}`).join('\n') + '\n\n'; }
+  if (knownIssues.length) {
+    const seenK = new Set();
+    md += `## Écarts connus acceptés (config.json → accessibilite.exceptions)\n\n` + knownIssues.filter((k) => { const key = k.fichier + k.regle; if (seenK.has(key)) return false; seenK.add(key); return true; }).map((k) => `- ${k.fichier} · ${k.regle} — ${k.raison}`).join('\n') + '\n\n';
+  }
   if (shots.length) {
     md += `## Captures à relire (grille : harnais/ux/PRINCIPES.md § 4)\n\n` + shots.map((s) => `- ${s.ecran}${s.direction ? ` · ${s.direction}` : ''} (${s.plateforme}) → ${s.capture}`).join('\n') + '\n';
   }
   await writeFile(path.join(SHOTS, 'rapport.md'), md);
-  await writeFile(path.join(SHOTS, 'rapport.json'), JSON.stringify({ defauts: defects, captures: shots }, null, 2));
+  await writeFile(path.join(SHOTS, 'rapport.json'), JSON.stringify({ defauts: defects, ecarts_connus: knownIssues, captures: shots }, null, 2));
   console.log('\n' + md);
 }
 

@@ -72,7 +72,7 @@ Toute production d'écran suit le protocole de `harnais/ux/PRINCIPES.md` § 1 : 
 
 - `npm run check` (ou `npm run check -- projet/conceptions/<slug>`) : capture chaque écran × direction au format de sa plateforme, et signale :
   - erreurs de la console du navigateur et ressources introuvables ;
-  - violations d'accessibilité axe-core au-dessus du seuil de `projet/config.json` ;
+  - violations d'accessibilité axe-core au-dessus du seuil de `projet/config.json` (un défaut **de l'existant** que la maquette doit reproduire fidèlement peut être accepté dans `accessibilite.exceptions` : `{ "fichier", "regle", "raison" }` ; jamais pour une conception) ;
   - couleurs, polices, ombres en dur hors du kit ;
   - lorem ipsum ;
   - conception sans `README.md`.
