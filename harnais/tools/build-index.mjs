@@ -51,6 +51,8 @@ if (!branche) { try { branche = execSync('git rev-parse --abbrev-ref HEAD', { cw
 const app = await walk(path.join(P, 'app'));
 const appItems = await Promise.all(app.map(async (f) => ({ href: rel(f), titre: await titleOf(f), plat: plat(rel(f)) })));
 
+const kitItems = await Promise.all((await walk(path.join(P, 'kit'))).map(async (f) => ({ href: rel(f), titre: await titleOf(f), plat: plat(rel(f)) })));
+
 const conceptions = [];
 const cdir = path.join(P, 'conceptions');
 if (existsSync(cdir)) {
@@ -97,7 +99,9 @@ ${conceptions.length ? conceptions.map((c) => `<div class="carte">
 </div>`).join('') : '<p class="vide">Aucune conception sur cette branche.</p>'}
 <h2>Existant (référence)</h2>
 <div class="carte">${list(appItems)}</div>
+<h2>Kit (galeries et sources)</h2>
+<div class="carte">${list(kitItems)}</div>
 </main></body></html>
 `;
 await writeFile(path.join(ROOT, 'index.html'), html);
-console.log(`index.html généré : ${conceptions.length} conception(s), ${appItems.length} écran(s) de référence.`);
+console.log(`index.html généré : ${conceptions.length} conception(s), ${appItems.length} écran(s) de référence, ${kitItems.length} page(s) de kit.`);
