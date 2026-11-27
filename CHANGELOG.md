@@ -2,6 +2,11 @@
 
 Chaque version du harnais est décrite ici. Le skill `maquette-maj` lit ce fichier et applique les migrations de `harnais/migrations/<version>.mjs`.
 
+## 2.0.2 — 2026-11-27
+
+- `maj.mjs` : ne compare plus les captures du hub (habillage du harnais, régénéré à chaque mise à jour) ; la clé de comparaison inclut la plateforme (desktop / mobile). Corrige un faux « écart » qui bloquait la mise à jour.
+- `maj.mjs` se met à jour lui-même : si le modèle en a une autre version, c'est elle qui est exécutée.
+
 ## 2.0.1 — 2026-11-27
 
 - Correctif : un libellé ou un code de direction contenant l'autre guillemet (ex. `data-variant-label="Question d'abord"`) n'était pas lu par les outils (hub, `conception.json`, contrôle) ; le nom technique s'affichait à la place. Après mise à jour : `node harnais/tools/conception.mjs maj <slug>` rafraîchit les libellés d'une conception.

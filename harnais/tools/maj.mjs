@@ -46,6 +46,14 @@ await mkdir(TMP, { recursive: true });
 const src = existsSync(SOURCE) ? pathToFileURL(path.resolve(SOURCE)).href : SOURCE;
 const clone = spawnSync('git', ['clone', '--quiet', '--depth', '1', src, MODELE], { stdio: 'inherit' });
 if (clone.status) stop(`clone impossible : ${SOURCE}`);
+// L'outil lui-même se met à jour : si le modèle a une autre version de maj.mjs, c'est elle qui fait le travail.
+const outilModele = path.join(MODELE, 'harnais/tools/maj.mjs');
+if (!process.env.MOCKUP_MAJ_RELANCE && existsSync(outilModele) && (await hash(outilModele)) !== (await hash(new URL(import.meta.url)))) {
+  log('… maj.mjs du modèle plus récent : relance avec celui-ci');
+  const r = spawnSync(process.execPath, [outilModele, ...argv], { cwd: CIBLE, stdio: 'inherit', env: { ...process.env, MOCKUP_MAJ_RELANCE: '1' } });
+  await rm(TMP, { recursive: true, force: true }).catch(() => {});
+  process.exit(r.status ?? 1);
+}
 const vModele = await lireVersion(MODELE);
 const sha = sh('git rev-parse --short HEAD', MODELE);
 const versionLocaleComplete = existsSync(path.join(CIBLE, 'harnais/VERSION')) ? await readFile(path.join(CIBLE, 'harnais/VERSION'), 'utf8') : '';
@@ -106,10 +114,12 @@ const tolere = rapportApres.defauts.filter((d) => !avantCles.has(cle(d)) && atte
 
 // Captures : même écran et même direction (nom), avant et après.
 const nomDir = (s) => (s.direction ? s.direction.replace(/^[A-Z]\d* · /, '') : '');
-const cleShot = (s) => `${norm(s.ecran)}|${nomDir(s)}`;
-const shotsAvant = new Map(rapportAvant.captures.map((s) => [cleShot(s), s]));
-const comparables = rapportApres.captures.filter((s) => !/notes 🟠|barre/.test(s.direction || '') && shotsAvant.has(cleShot(s)));
-const disparues = [...shotsAvant.keys()].filter((k) => !rapportApres.captures.some((s) => cleShot(s) === k));
+// Seules les maquettes (projet/) sont comparées : le hub est l'habillage du harnais, régénéré à chaque mise à jour.
+const maquette = (s) => /^projet\//.test(norm(s.ecran)) && !/notes 🟠|barre/.test(s.direction || '');
+const cleShot = (s) => `${norm(s.ecran)}|${s.plateforme || ''}|${nomDir(s)}`;
+const shotsAvant = new Map(rapportAvant.captures.filter(maquette).map((s) => [cleShot(s), s]));
+const comparables = rapportApres.captures.filter((s) => maquette(s) && shotsAvant.has(cleShot(s)));
+const disparues = [...shotsAvant.keys()].filter((k) => !rapportApres.captures.some((s) => maquette(s) && cleShot(s) === k));
 const ecarts = [];
 if (comparables.length) {
   let chromium;
