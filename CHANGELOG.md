@@ -2,6 +2,17 @@
 
 Chaque version du harnais est décrite ici. Le skill `maquette-maj` lit ce fichier et applique les migrations de `harnais/migrations/<version>.mjs`.
 
+## 2.1.0 — 2026-11-27
+
+Retours de la PM du 27/11/2026. **Migration** `2.1.0` (aucun fichier modifié ; parcours à compléter).
+
+- **Style sobre, mode clair uniquement** : barre blanche, accents cyan discrets, plus de fond sombre ni de couleurs vives ; le hub n'a plus de thème sombre.
+- **Barre** : lien « Maquette globale » retiré (elle s'ouvre depuis le hub) ; « Lire la conception » devient un bouton ordinaire.
+- **Parcours** : `conception.json` → `ecrans` est l'ordre de lecture de la conception (titre distinct par étape, `profil` optionnel). La barre numérote les écrans (« 2/6 · étape »), avec précédent / suivant et la liste groupée par profil. Une direction n'est jamais une étape.
+- **Contrôle** : écran absent du parcours, titres d'étape identiques, entrée qui pointe vers une direction (`?v=`) ou en double → défaut `parcours`.
+- `conception.mjs maj` conserve l'ordre, les titres et les profils du parcours (les nouveaux écrans s'ajoutent à la fin).
+- Règles (§ 5.1) et skill `maquette` : sens de lecture, flow cliquable entre écrans.
+
 ## 2.0.2 — 2026-11-27
 
 - `maj.mjs` : ne compare plus les captures du hub (habillage du harnais, régénéré à chaque mise à jour) ; la clé de comparaison inclut la plateforme (desktop / mobile). Corrige un faux « écart » qui bloquait la mise à jour.

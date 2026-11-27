@@ -116,6 +116,24 @@ async function structureChecks(scope, defaut) {
       if (new Set(codes).size !== codes.length) add(r, 'directions', 'codes de direction en double : ' + codes.join(', '));
       for (const d of declarees) if (!/^[A-Z]\d+$/.test(d.code || '')) add(r, 'directions', `code « ${d.code} » : attendu lettre + révision (A1, B1, A2…)`);
       if (cj.retenue && !declarees.some((d) => d.code === cj.retenue)) add(r, 'directions', `direction retenue ${cj.retenue} inconnue`);
+      // Parcours : conception.json → ecrans = les écrans dans l'ordre de lecture, numérotés dans la barre.
+      const parcours = Array.isArray(cj.ecrans) ? cj.ecrans : [];
+      const ecransHtml = (await lister(dir, (x) => x.endsWith('.html'))).map((f) => posix(path.relative(dir, f)));
+      if (ecransHtml.length > 1) {
+        for (const f of ecransHtml) if (!parcours.some((e) => e.fichier === f)) add(r, 'parcours', `écran ${f} absent du parcours (conception.json → ecrans) : le placer dans l'ordre de lecture`);
+        const vus = new Map();
+        for (const e of parcours) {
+          const fichier = String(e.fichier || '');
+          if (/[?#]/.test(fichier)) add(r, 'parcours', `« ${fichier} » : une direction n'est pas un écran du parcours (pas de ?v= ni d'ancre) ; les directions se choisissent dans la barre`);
+          else if (!ecransHtml.includes(fichier)) add(r, 'parcours', `écran du parcours introuvable : ${fichier}`);
+          if (vus.has(fichier.replace(/[?#].*$/, ''))) add(r, 'parcours', `écran ${fichier} présent deux fois dans le parcours`);
+          vus.set(fichier.replace(/[?#].*$/, ''), true);
+        }
+        const titres = parcours.map((e) => String(e.titre || '').trim());
+        if (titres.some((t) => !t)) add(r, 'parcours', 'écran du parcours sans titre');
+        const doubles = [...new Set(titres.filter((t, i) => t && titres.indexOf(t) !== i))];
+        if (doubles.length) add(r, 'parcours', `titres identiques dans le parcours (on croit voir le même écran) : « ${doubles.join(' », « ')} » ; donner à chaque étape un titre qui dit ce qu'elle montre`);
+      }
     }
   }
 }

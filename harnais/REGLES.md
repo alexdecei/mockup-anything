@@ -74,7 +74,15 @@ Tout vit sur **une seule branche, `main`**, la seule exposée. Trois niveaux, en
   <section data-variant="document-dabord" data-variant-code="B1" data-variant-label="Document d'abord">…</section>
   ```
   Un élément commun à plusieurs directions : `data-variant="liste-dense document-dabord"`. Un élément sans `data-variant` est commun à toutes. Les directions sont aussi déclarées dans `conception.json` → `directions` (`node harnais/tools/conception.mjs maj <slug>` les relit dans les écrans).
-- La barre mockup-anything (`harnais/assets/variants.js`), centrée en bas, affiche « A1 · Liste dense », bascule par clic, par `?v=<code ou nom>` ou par les touches `[` et `]` (`N` : notes ; `L` : lire la conception). Elle donne aussi les liens vers le hub, la maquette globale et les autres écrans de la conception. Elle est masquée à l'impression et en capture (`?capture=1`). Dans la maquette globale, la direction retenue est imposée (`<meta name="maquette-direction">`).
+- La barre mockup-anything (`harnais/assets/variants.js`), centrée en bas, affiche « A1 · Liste dense », bascule par clic, par `?v=<code ou nom>` ou par les touches `[` et `]` (`N` : notes ; `L` : lire la conception). Elle porte aussi le parcours de la conception (§ 5.1), « Lire la conception » et le lien vers le hub ; la maquette globale s'ouvre depuis le hub. Elle est masquée à l'impression et en capture (`?capture=1`). Dans la maquette globale, la direction retenue est imposée (`<meta name="maquette-direction">`).
+
+### 5.1 Parcours : un sens de lecture, un flow cliquable
+
+- Les écrans d'une conception forment un **parcours** : `conception.json` → `ecrans`, **dans l'ordre de lecture** (l'ordre dans lequel la PM et le métier doivent les découvrir). La barre les numérote (« 2/6 · Résultats d'une plaque ») et donne précédent / suivant et la liste complète.
+- **Une étape = un écran.** Les directions (A1, B1…) ne sont **jamais** des étapes : deux entrées qui ne diffèrent que par la direction font croire à un écran de plus. Un état ne devient une étape que s'il change tout l'écran (`…--vide.html`) ; sinon il reste un bloc dans l'écran.
+- Chaque étape a un **titre qui dit ce qu'elle montre** (« Résultats d'une plaque », « Aucun résultat », « Journal — accès refusé »), jamais le `<title>` générique répété : le contrôle refuse deux titres identiques.
+- Écrans propres à un **profil** (droits) : champ `profil` (« Agent habilité », « Responsable », « Agent non habilité ») ; la liste les regroupe sous ce profil, dans la même numérotation.
+- **Le flow est cliquable** : dans les écrans, l'action qui mène à l'étape suivante est un vrai lien vers elle (bouton « Rechercher » → résultats, « Modifier » → édition, lien de menu → écran). Pas d'écran isolé qu'on ne peut atteindre que par la barre, sauf un profil différent (droits) : il se rejoint par la barre.
 
 ## 6. Annotations 🟠
 

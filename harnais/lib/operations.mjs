@@ -75,9 +75,14 @@ export async function majConception(racine, cDir) {
   const avant = new Map((meta.directions || []).map((d) => [d.nom, d]));
   meta.directions = c.directionsHtml.map((d) => ({ code: d.code, nom: d.nom, label: d.label, axe: avant.get(d.nom)?.axe || '' }));
   if (!meta.ecran_principal && c.principal) meta.ecran_principal = c.principal.local;
+  // Parcours (ordre de lecture) : l'ordre, les titres et les profils déjà écrits sont conservés ;
+  // les écrans supprimés sortent, les nouveaux s'ajoutent à la fin (à placer et titrer à la main).
+  const presents = new Set(c.ecrans.map((e) => e.local));
+  const garde = (meta.ecrans || []).filter((e) => presents.has(e.fichier));
+  const connus = new Set(garde.map((e) => e.fichier));
   const rang = (e) => (e.local === meta.ecran_principal ? 0 : /--/.test(e.local) ? 2 : 1);
-  const tries = [...c.ecrans].sort((a, b) => rang(a) - rang(b) || a.local.localeCompare(b.local));
-  meta.ecrans = await Promise.all(tries.map(async (e) => ({ fichier: e.local, titre: await titreDe(e.fichier) })));
+  const nouveaux = c.ecrans.filter((e) => !connus.has(e.local)).sort((a, b) => rang(a) - rang(b) || a.local.localeCompare(b.local));
+  meta.ecrans = [...garde, ...(await Promise.all(nouveaux.map(async (e) => ({ fichier: e.local, titre: await titreDe(e.fichier) }))))];
   await ecrireJson(path.join(cDir, 'conception.json'), meta);
   return meta;
 }

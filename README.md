@@ -8,7 +8,7 @@ Le harnais apporte :
 - une **vision UX** explicite (protocole, grille de revue, anti-motifs) : `harnais/ux/PRINCIPES.md` ;
 - des **règles** de dépôt, de niveaux et de style : `harnais/REGLES.md` ;
 - un **hub** (accueil généré) qui sépare l'existant, les itérations et le kit, avec une page « Prise en main » ;
-- une **barre** en bas de chaque maquette : directions codées A1 · B1 · C1, notes 🟠 qui restent dans l'écran, lecture de la conception, liens vers le hub et la maquette globale : `harnais/assets/variants.js` ;
+- une **barre** sobre en bas de chaque maquette : parcours numéroté de la conception (‹ 2/6 · étape ›), directions codées A1 · B1 · C1, notes 🟠 qui restent dans l'écran, lecture de la conception, lien vers le hub : `harnais/assets/variants.js` ;
 - une **vérification automatique** (valeurs en dur hors kit, console, ressources, accessibilité axe-core, emplacement des conceptions, notes hors écran, captures à relire) : `npm run check` ;
 - quatre **skills** Claude Code : `maquette-init`, `maquette`, `maquette-sync`, `maquette-maj` ;
 - une **mise à jour sans régression** des dépôts produits depuis ce modèle (`maquette-maj`, migrations scriptées).

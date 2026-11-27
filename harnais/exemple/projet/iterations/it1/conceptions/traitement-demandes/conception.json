@@ -38,12 +38,12 @@
   "retenue": null,
   "ecrans": [
     {
-      "fichier": "desktop/demandes/liste--vide.html",
-      "titre": "Demandes à qualifier — état vide (conception)"
+      "fichier": "desktop/demandes/liste.html",
+      "titre": "Demandes à qualifier"
     },
     {
-      "fichier": "desktop/demandes/liste.html",
-      "titre": "Demandes à qualifier (conception)"
+      "fichier": "desktop/demandes/liste--vide.html",
+      "titre": "Toutes les demandes sont qualifiées (état vide)"
     }
   ]
 }

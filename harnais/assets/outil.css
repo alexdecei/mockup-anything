@@ -1,39 +1,31 @@
 /*
  * Direction artistique de mockup-anything (l'outil : hub, prise en main, pages d'erreur).
- * Bleu cyan + vert, ton « friendly ». Jamais appliquée aux maquettes : elles suivent le kit du produit.
+ * Bleu cyan + vert, sobre, mode clair uniquement. Jamais appliquée aux maquettes : elles suivent le kit du produit.
  * Couleurs vérifiées AA sur leurs fonds. Typographie système (aucune police à télécharger).
  * Ce fichier fait partie du harnais : ne pas le modifier dans un dépôt produit.
  */
 :root {
-  --ma-font: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ma-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --ma-mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
-  --ma-bg: #f2fafb;
+  --ma-bg: #f5f7f8;
   --ma-surface: #ffffff;
-  --ma-surface-2: #e8f6f8;
-  --ma-border: #c6e3e8;
+  --ma-surface-2: #eef3f4;
+  --ma-border: #d6e0e3;
   --ma-ink: #0f2b36;
-  --ma-ink-2: #3d5b66;
-  --ma-cyan: #0e7490;
-  --ma-cyan-fort: #0b5e75;
-  --ma-cyan-doux: #cff4fa;
+  --ma-ink-2: #4a5f67;
+  --ma-cyan: #0e6278;
+  --ma-cyan-fort: #0a4d5f;
+  --ma-cyan-doux: #e3eff2;
   --ma-vert: #166534;
-  --ma-vert-doux: #d9f7e3;
+  --ma-vert-doux: #e3f2e8;
   --ma-orange: #9a3412;
   --ma-orange-doux: #ffedd5;
   --ma-gris-doux: #e9eef0;
-  --ma-focus: #0891b2;
-  --ma-ombre: 0 1px 2px rgba(15, 43, 54, .06), 0 6px 18px rgba(15, 43, 54, .06);
-  --ma-r: 14px;
-  --ma-r-sm: 9px;
+  --ma-focus: #0e6278;
+  --ma-ombre: 0 1px 2px rgba(15, 43, 54, .05);
+  --ma-r: 10px;
+  --ma-r-sm: 8px;
   color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --ma-bg: #0b1d24; --ma-surface: #10282f; --ma-surface-2: #13323b; --ma-border: #23505b;
-    --ma-ink: #e3f4f7; --ma-ink-2: #a9c9d1; --ma-cyan: #5fd3ea; --ma-cyan-fort: #8ee4f3; --ma-cyan-doux: #123f4a;
-    --ma-vert: #6ee79a; --ma-vert-doux: #12392a; --ma-orange: #fdba74; --ma-orange-doux: #3e2413; --ma-gris-doux: #1b3a43;
-    --ma-focus: #5fd3ea; --ma-ombre: 0 1px 2px rgba(0, 0, 0, .3); color-scheme: dark;
-  }
 }
 
 * { box-sizing: border-box; }
@@ -87,7 +79,6 @@ h1 { font-size: 26px; line-height: 1.2; margin: 0 0 6px; }
 .ma-badge.alerte { background: var(--ma-orange-doux); color: var(--ma-orange); }
 .ma-badge.ouverte { background: var(--ma-vert-doux); color: var(--ma-vert); }
 .ma-badge.close { background: var(--ma-gris-doux); color: var(--ma-ink-2); }
-@media (prefers-color-scheme: dark) { .ma-badge.st-integree { color: #0b1d24; } }
 
 details.ma-iteration { background: var(--ma-surface); border: 1px solid var(--ma-border); border-radius: var(--ma-r); box-shadow: var(--ma-ombre); }
 details.ma-iteration + details.ma-iteration { margin-top: 12px; }
@@ -106,7 +97,6 @@ details.ma-iteration > summary h3 { margin: 0; font-size: 17px; }
 .ma-bouton:hover { background: var(--ma-cyan-doux); color: var(--ma-cyan-fort); }
 .ma-bouton.plein { background: var(--ma-cyan); color: #ffffff; border-color: var(--ma-cyan); }
 .ma-bouton.plein:hover { background: var(--ma-cyan-fort); color: #ffffff; }
-@media (prefers-color-scheme: dark) { .ma-bouton.plein, .ma-bouton.plein:hover { color: #0b1d24; } }
 
 .ma-filtres { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
 .ma-filtres input[type=search] { font: inherit; padding: 7px 12px; border-radius: 999px; border: 1.5px solid var(--ma-border); background: var(--ma-surface); color: var(--ma-ink); min-width: 220px; }

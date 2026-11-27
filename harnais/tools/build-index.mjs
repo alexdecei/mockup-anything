@@ -30,7 +30,7 @@ const aujourdhui = new Date().toISOString().slice(0, 10);
 let depot = '';
 try { depot = execSync('git remote get-url origin', { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim().replace(/^.*github\.com[:/]/, '').replace(/\.git$/, ''); } catch { /* hors git */ }
 
-export const LOGO = `<svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="2" y="2" width="36" height="36" rx="11" fill="#0e7490"/><rect x="8.5" y="9.5" width="17" height="13" rx="4" fill="#ffffff"/><rect x="14.5" y="16.5" width="17" height="13" rx="4" fill="#4ade80" stroke="#0e7490" stroke-width="2"/></svg>`;
+export const LOGO = `<svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="2" y="2" width="36" height="36" rx="11" fill="#0e6278"/><rect x="8.5" y="9.5" width="17" height="13" rx="4" fill="#ffffff"/><rect x="14.5" y="16.5" width="17" height="13" rx="4" fill="#7cc49a" stroke="#0e6278" stroke-width="2"/></svg>`;
 
 const page = (titre, actif, corps, script = '') => `<!doctype html>
 <html lang="${esc(config.application?.langue || 'fr')}">
@@ -77,7 +77,7 @@ function conceptionHtml(c) {
     <span class="ma-badge st-${esc(st)}">${esc(STATUTS[st] || st)}${retenue ? ` · ${esc(retenue.code)}` : ''}</span>
     ${c.notes ? `<span class="ma-badge notes">🟠 ${c.notes}</span>` : ''}
     ${!m.emplacement?.module || !m.emplacement?.ecran ? '<span class="ma-badge alerte">emplacement à définir</span>' : ''}
-    <span class="lieu">${lieu ? `Emplacement : ${esc(lieu)}${m.emplacement.entree ? ` (entrée : ${esc(m.emplacement.entree)})` : ''}` : 'Emplacement non renseigné dans conception.json'}${c.ecrans.length > 1 ? ` · ${c.ecrans.length} écrans` : ''}</span>
+    <span class="lieu">${lieu ? `Emplacement : ${esc(lieu)}${m.emplacement.entree ? ` (entrée : ${esc(m.emplacement.entree)})` : ''}` : 'Emplacement non renseigné dans conception.json'}${c.ecrans.length > 1 ? ` · parcours de ${c.ecrans.length} écrans` : ''}</span>
   </div>
   ${c.readmeTexte ? `<details><summary>Lire la conception</summary><div class="ma-readme md">${md(c.readmeTexte)}</div></details>` : '<p class="ma-vide">README.md manquant.</p>'}
 </li>`;
@@ -170,7 +170,8 @@ const prise = page(`Prise en main — ${nom}`, 'prise', `
 
 <h2>Dans une maquette</h2>
 <table>
-<tr><th scope="row">Barre du bas</th><td>Centrée en bas de l'écran : directions, notes, lecture de la conception, liens vers le hub et la maquette globale. Le bouton « – » la réduit.</td></tr>
+<tr><th scope="row">Barre du bas</th><td>Centrée en bas de l'écran : parcours numéroté de la conception (‹ 2/6 · étape ›), directions de l'écran, notes, lecture de la conception, lien vers le hub. Le bouton « – » la réduit.</td></tr>
+<tr><th scope="row">Parcours</th><td>Les écrans d'une conception se lisent dans l'ordre, numérotés ; on passe de l'un à l'autre par la barre ou en cliquant dans l'écran. Une direction (A1, B1) n'est pas un écran de plus : elle se choisit dans la barre.</td></tr>
 <tr><th scope="row">Codes de direction</th><td>Lettre = direction, chiffre = révision : <strong>A1</strong>, B1, C1… ; une reprise de A devient <strong>A2</strong> (A1 reste consultable). <code>?v=A1</code> dans l'URL ouvre une direction précise.</td></tr>
 <tr><th scope="row">Notes 🟠</th><td>Ce qui n'est pas adossé au document de conception. Bouton « Notes » ou touche <span class="ma-kbd">N</span> : chaque élément est entouré et sa raison s'affiche.</td></tr>
 <tr><th scope="row">Clavier</th><td><span class="ma-kbd">[</span> <span class="ma-kbd">]</span> direction précédente / suivante · <span class="ma-kbd">N</span> notes · <span class="ma-kbd">L</span> lire la conception · <span class="ma-kbd">Échap</span> fermer</td></tr>

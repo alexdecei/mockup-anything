@@ -124,23 +124,29 @@
   window.maquette = { niveau, iteration, slug, directions, imposee: imposee?.nom || null, active, set, notes: (on) => notes(on), notesHorsEcran: () => mesureNotes() };
 
   // ---------- Barre (shadow DOM, centrée en bas) ----------
-  const LOGO = '<svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="2" y="2" width="36" height="36" rx="11" fill="#22d3ee"/><rect x="8.5" y="9.5" width="17" height="13" rx="4" fill="#ffffff"/><rect x="14.5" y="16.5" width="17" height="13" rx="4" fill="#4ade80" stroke="#0b3b47" stroke-width="2"/></svg>';
+  const LOGO = '<svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="2" y="2" width="36" height="36" rx="11" fill="#0e6278"/><rect x="8.5" y="9.5" width="17" height="13" rx="4" fill="#ffffff"/><rect x="14.5" y="16.5" width="17" height="13" rx="4" fill="#7cc49a" stroke="#0e6278" stroke-width="2"/></svg>';
   const NIVEAUX = { existant: 'Existant', kit: 'Kit', globale: 'Maquette globale', conception: 'Conception', autre: 'Maquette' };
   let barreRoot = null;
   let reduite = memo.get('reduite-' + niveau) ?? (niveau === 'existant' || niveau === 'kit' ? '1' : '0');
-  let menuEcrans = false;
+  let menuParcours = false;
 
   const visible = (el) => !el.closest('[data-variant-off]') && el.getClientRects().length > 0;
   const nbNotes = () => [...document.querySelectorAll('[data-note]')].filter(visible).length;
 
-  function lienGlobale() {
-    if (!racineIt) return null;
-    const f = conception?.emplacement?.fichier_app || iterationMeta?.entree_globale;
-    return f ? `${racineIt}app/${f}` : (hub ? `${hub}#${iteration}` : null);
-  }
   function lienConceptionIntegree() {
     if (!metaIntegration || !racineIt || !conception) return null;
     return `${racineIt}conceptions/${metaIntegration}/${conception.ecran_principal || ''}`;
+  }
+
+  // Parcours : les écrans de la conception dans l'ordre de lecture (conception.json → ecrans), numérotés.
+  // L'hébergeur peut retirer « .html » de l'adresse : on compare avec et sans.
+  const estIci = (f) => chemin.endsWith('/' + f) || chemin.endsWith('/' + f.replace(/\.html$/, ''));
+  function parcours() {
+    const ecrans = niveau === 'conception' && Array.isArray(conception?.ecrans) ? conception.ecrans : [];
+    if (ecrans.length < 2) return null;
+    const i = ecrans.findIndex((e) => estIci(e.fichier));
+    const url = (e) => racineConception + e.fichier + (active && !imposee ? `?v=${encodeURIComponent(active)}` : '');
+    return { ecrans, i, url };
   }
 
   function renderBarre() {
@@ -158,74 +164,83 @@
     const dirs = imposee
       ? `<span class="fixe" title="Direction retenue, imposée dans la maquette globale"><b>${esc(d.code)}</b> · ${esc(d.label)}</span>`
       : directions.length > 1
-        ? `<div class="dirs" role="group" aria-label="Directions">${directions.map((x) => `<button class="dir${x.nom === active ? ' on' : ''}${x.ancienne ? ' ancienne' : ''}" data-nom="${esc(x.nom)}" aria-pressed="${x.nom === active}" title="${x.ancienne ? 'Révision antérieure · ' : ''}?v=${esc(x.code)}"><b>${esc(x.code)}</b><span> · ${esc(x.label)}</span></button>`).join('')}</div>`
+        ? `<div class="dirs" role="group" aria-label="Directions de cet écran">${directions.map((x) => `<button class="dir${x.nom === active ? ' on' : ''}${x.ancienne ? ' ancienne' : ''}" data-nom="${esc(x.nom)}" aria-pressed="${x.nom === active}" title="${x.ancienne ? 'Révision antérieure · ' : ''}?v=${esc(x.code)}"><b>${esc(x.code)}</b><span> · ${esc(x.label)}</span></button>`).join('')}</div>`
         : '';
-    const ecrans = conception?.ecrans?.length > 1 ? conception.ecrans : null;
-    const glob = niveau === 'conception' ? lienGlobale() : null;
+    const p = parcours();
+    const etape = p && p.i > -1 ? p.ecrans[p.i] : null;
+    const nav = p ? `<div class="parcours" role="group" aria-label="Parcours de la conception">
+        ${p.i > 0 ? `<a class="pas" href="${esc(p.url(p.ecrans[p.i - 1]))}" aria-label="Écran précédent : ${esc(p.ecrans[p.i - 1].titre)}" title="Écran précédent">‹</a>` : '<span class="pas off" aria-hidden="true">‹</span>'}
+        <button class="etape" aria-expanded="${menuParcours}" title="Tous les écrans de la conception, dans l'ordre">${etape ? `<b>${p.i + 1}/${p.ecrans.length}</b><span> · ${esc(etape.titre)}</span>` : `Écrans (${p.ecrans.length})`}</button>
+        ${p.i > -1 && p.i < p.ecrans.length - 1 ? `<a class="pas" href="${esc(p.url(p.ecrans[p.i + 1]))}" aria-label="Écran suivant : ${esc(p.ecrans[p.i + 1].titre)}" title="Écran suivant">›</a>` : '<span class="pas off" aria-hidden="true">›</span>'}
+      </div>` : '';
     const versConception = niveau === 'globale' ? lienConceptionIntegree() : null;
     const hubLien = hub ? (slug ? `${hub}#c-${slug}` : iteration ? `${hub}#${iteration}` : hub) : null;
+    let profilCourant = null;
+    const menu = menuParcours && p ? `<nav class="menu" aria-label="Écrans de la conception, dans l'ordre">${p.ecrans.map((e, k) => {
+      const entete = e.profil && e.profil !== profilCourant ? `<span class="profil">${esc(e.profil)}</span>` : '';
+      profilCourant = e.profil || profilCourant;
+      return `${entete}<a href="${esc(p.url(e))}"${k === p.i ? ' aria-current="page"' : ''}><b>${k + 1}</b>${esc(e.titre || e.fichier)}</a>`;
+    }).join('')}</nav>` : '';
 
     barreRoot.innerHTML = `
       <style>
         :host { all: initial; }
         * { box-sizing: border-box; }
-        .bar { position: relative; pointer-events: auto; max-width: 100%; font: 13px/1.25 ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #e6fbff;
-               background: #0b3b47; border: 1px solid #1f6b7c; border-radius: 16px; padding: 6px;
-               box-shadow: 0 10px 30px rgba(4, 30, 38, .35), 0 0 0 3px rgba(255,255,255,.55);
-               display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: center; }
+        .bar { position: relative; pointer-events: auto; max-width: 100%; font: 13px/1.25 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1f2d33;
+               background: #ffffff; border: 1px solid #cdd9dd; border-radius: 12px; padding: 5px;
+               box-shadow: 0 4px 16px rgba(15, 43, 54, .12);
+               display: flex; gap: 4px; align-items: center; flex-wrap: wrap; justify-content: center; }
         .marque { display: flex; align-items: center; gap: 8px; padding: 0 6px 0 2px; }
-        .marque svg { width: 24px; height: 24px; flex: none; }
+        .marque svg { width: 22px; height: 22px; flex: none; }
         .niv { display: flex; flex-direction: column; line-height: 1.15; }
-        .niv b { font-size: 12px; color: #a5f3fc; text-transform: uppercase; letter-spacing: .06em; }
-        .niv span { font-size: 12px; color: #cdeff6; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .sep { width: 1px; align-self: stretch; background: #1f6b7c; margin: 2px 2px; }
-        .dirs { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; background: #082f39; padding: 3px; border-radius: 12px; }
-        button, a { font: inherit; color: inherit; text-decoration: none; border: 1px solid transparent; background: transparent; border-radius: 10px;
-                    padding: 6px 10px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; min-height: 30px; }
-        button:hover, a:hover { background: #135566; }
-        button:focus-visible, a:focus-visible { outline: 2px solid #67e8f9; outline-offset: 1px; }
-        .dir b { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 12px; }
-        .dir.on { background: #22d3ee; color: #062a33; }
-        .dir.ancienne:not(.on) { opacity: .72; text-decoration: line-through; text-decoration-color: rgba(230,251,255,.5); }
-        .fixe { padding: 6px 10px; border-radius: 10px; background: #4ade80; color: #052e16; }
+        .niv b { font-size: 11px; color: #0e6278; text-transform: uppercase; letter-spacing: .05em; }
+        .niv span { font-size: 12px; color: #4a5f67; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .sep { width: 1px; align-self: stretch; background: #e0e8eb; margin: 2px 3px; }
+        .dirs, .parcours { display: flex; gap: 2px; flex-wrap: wrap; justify-content: center; background: #f2f6f7; padding: 2px; border-radius: 9px; }
+        button, a, .pas { font: inherit; color: inherit; text-decoration: none; border: 1px solid transparent; background: transparent; border-radius: 8px;
+                    padding: 5px 9px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; min-height: 28px; }
+        button:hover, a:hover { background: #e7eff1; }
+        button:focus-visible, a:focus-visible { outline: 2px solid #0e6278; outline-offset: 1px; }
+        .dir b, .etape b { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 12px; }
+        .dir.on { background: #ffffff; border-color: #0e6278; color: #0e6278; }
+        .dir.on b { color: #0e6278; }
+        .dir.ancienne:not(.on) { color: #5d6f76; text-decoration: line-through; }
+        .etape span { max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
+        .pas { font-size: 16px; padding: 3px 9px; }
+        .pas.off { color: #b3c1c6; cursor: default; }
+        .fixe { padding: 5px 9px; border-radius: 8px; background: #eaf5ee; color: #1f5f3a; border: 1px solid #c2e2cf; }
         .fixe b { font-family: ui-monospace, Consolas, monospace; }
-        .notes.on { background: #fdba74; color: #431407; }
-        .lire { background: #4ade80; color: #052e16; font-weight: 600; }
-        .lire:hover { background: #86efac; }
-        .min { color: #a5f3fc; position: absolute; top: -11px; right: -11px; width: 26px; height: 26px; min-height: 0; padding: 0; justify-content: center;
-               border-radius: 50%; background: #0b3b47; border: 1px solid #1f6b7c; font-size: 14px; line-height: 1; }
-        .min:hover { background: #135566; }
-        .bar.reduite .min { position: static; width: auto; height: auto; min-height: 30px; padding: 6px 10px; border: 0; border-radius: 10px; }
-        .menu { position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); background: #0b3b47; border: 1px solid #1f6b7c;
-                border-radius: 12px; padding: 6px; display: flex; flex-direction: column; min-width: 260px; max-height: 50vh; overflow: auto;
-                box-shadow: 0 10px 30px rgba(4, 30, 38, .35); }
-        .menu a { justify-content: flex-start; }
-        .menu a[aria-current] { background: #135566; }
-        @media (max-width: 640px) { .dir span { display: none; } .niv span { max-width: 130px; } }
+        .notes.on { background: #fff4e8; border-color: #f0b27a; color: #8a2f0c; }
+        .min { color: #4a5f67; position: absolute; top: -10px; right: -10px; width: 24px; height: 24px; min-height: 0; padding: 0; justify-content: center;
+               border-radius: 50%; background: #ffffff; border: 1px solid #cdd9dd; font-size: 13px; line-height: 1; }
+        .bar.reduite .min { position: static; width: auto; height: auto; min-height: 28px; padding: 5px 9px; border: 0; border-radius: 8px; }
+        .menu { position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); background: #ffffff; border: 1px solid #cdd9dd;
+                border-radius: 10px; padding: 6px; display: flex; flex-direction: column; min-width: 300px; max-width: calc(100vw - 24px); max-height: 55vh; overflow: auto;
+                box-shadow: 0 6px 20px rgba(15, 43, 54, .14); }
+        .menu a { justify-content: flex-start; white-space: normal; }
+        .menu a b { min-width: 20px; color: #0e6278; font-variant-numeric: tabular-nums; }
+        .menu a[aria-current] { background: #e8f2f5; font-weight: 600; }
+        .profil { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: #4a5f67; padding: 8px 9px 2px; }
+        @media (max-width: 640px) { .dir span, .etape span { display: none; } .niv span { max-width: 130px; } }
       </style>
-      <div class="bar${reduite === '1' ? ' reduite' : ''}" role="toolbar" aria-label="Maquette : directions, notes et navigation">
-        <span class="marque">${LOGO}<span class="niv"><b>${NIVEAUX[niveau]}</b>${!reduite || reduite === '0' ? (titre ? `<span title="${esc(titre)}">${esc(titre)}</span>` : '') : ''}</span></span>
+      <div class="bar${reduite === '1' ? ' reduite' : ''}" role="toolbar" aria-label="Maquette : parcours, directions et notes">
+        <span class="marque">${LOGO}<span class="niv"><b>${NIVEAUX[niveau]}</b>${reduite === '1' ? '' : (titre ? `<span title="${esc(titre)}">${esc(titre)}</span>` : '')}</span></span>
         ${reduite === '1' ? '' : `
+          ${nav ? `<span class="sep"></span>${nav}` : ''}
           ${dirs ? `<span class="sep"></span>${dirs}` : ''}
           ${n || conception || hubLien ? '<span class="sep"></span>' : ''}
           ${n ? `<button class="notes${notesOn ? ' on' : ''}" aria-pressed="${notesOn}" title="Touche N">Notes 🟠 ${n}</button>` : ''}
           ${niveau === 'conception' && conception ? '<button class="lire" title="Touche L">Lire la conception</button>' : ''}
-          ${ecrans ? `<button class="ecrans" aria-expanded="${menuEcrans}">Écrans (${ecrans.length})</button>` : ''}
-          ${glob ? `<a href="${esc(glob)}" title="L'application avec les conceptions retenues intégrées">Maquette globale</a>` : ''}
           ${versConception ? `<a href="${esc(versConception)}">Voir la conception</a>` : ''}
           ${hubLien ? `<a href="${esc(hubLien)}" title="Accueil des maquettes">Hub</a>` : ''}`}
         <button class="min" aria-label="${reduite === '1' ? 'Afficher la barre' : 'Réduire la barre'}" title="${reduite === '1' ? 'Afficher' : 'Réduire'}">${reduite === '1' ? '▴' : '–'}</button>
-        ${menuEcrans && ecrans ? `<nav class="menu" aria-label="Écrans de la conception">${ecrans.map((e) => {
-          const url = racineConception + e.fichier;
-          const ici = chemin.endsWith('/' + e.fichier) || chemin.endsWith(e.fichier);
-          return `<a href="${esc(url)}"${ici ? ' aria-current="page"' : ''}>${esc(e.titre || e.fichier)}</a>`;
-        }).join('')}</nav>` : ''}
+        ${menu}
       </div>`;
     barreRoot.querySelectorAll('.dir').forEach((b) => b.addEventListener('click', () => set(b.dataset.nom)));
     barreRoot.querySelector('.notes')?.addEventListener('click', () => notes());
     barreRoot.querySelector('.lire')?.addEventListener('click', () => lire());
-    barreRoot.querySelector('.ecrans')?.addEventListener('click', () => { menuEcrans = !menuEcrans; renderBarre(); });
-    barreRoot.querySelector('.min').addEventListener('click', () => { reduite = reduite === '1' ? '0' : '1'; memo.set('reduite-' + niveau, reduite); menuEcrans = false; renderBarre(); planifierNotes(); });
+    barreRoot.querySelector('.etape')?.addEventListener('click', () => { menuParcours = !menuParcours; renderBarre(); });
+    barreRoot.querySelector('.min').addEventListener('click', () => { reduite = reduite === '1' ? '0' : '1'; memo.set('reduite-' + niveau, reduite); menuParcours = false; renderBarre(); planifierNotes(); });
   }
 
   // ---------- Lire la conception (README rendu dans la page) ----------
@@ -363,7 +378,7 @@
   document.addEventListener('keydown', (e) => {
     const t = e.composedPath ? e.composedPath()[0] : e.target;
     if (e.altKey || e.ctrlKey || e.metaKey) return;
-    if (e.key === 'Escape') { if (panneauOuvert) lire(false); if (menuEcrans) { menuEcrans = false; renderBarre(); } return; }
+    if (e.key === 'Escape') { if (panneauOuvert) lire(false); if (menuParcours) { menuParcours = false; renderBarre(); } return; }
     if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
     if (e.key === '[') step(-1);
     else if (e.key === ']') step(1);

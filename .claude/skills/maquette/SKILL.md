@@ -37,7 +37,8 @@ Dans le README (modèle déjà posé) : **brief** (PRINCIPES § 1), **emplacemen
 - **Libellés réels**, vocabulaire du projet ; **données fictives** plausibles et cohérentes ; aucune donnée personnelle réelle.
 - Élément non adossé au document : `data-note="<raison>"` + ligne dans « Ajouts 🟠 » du README.
 - **États** : bloc sous un intertitre « État : … » quand il ne concerne qu'une zone, ou fichier dédié (`…/ecran--vide.html`) quand tout l'écran change.
-- Puis `node harnais/tools/conception.mjs maj <slug>` (directions et écrans relus dans `conception.json` ; renseigner ensuite `axe` de chaque direction).
+- **Parcours** (REGLES § 5.1) : ranger `conception.json` → `ecrans` dans l'ordre de lecture, donner à chaque étape un titre distinct qui dit ce qu'elle montre et, si besoin, son `profil` ; relier les écrans entre eux (l'action qui mène à l'étape suivante est un vrai lien). Une direction n'est jamais une étape.
+- Puis `node harnais/tools/conception.mjs maj <slug>` (directions relues ; écrans nouveaux ajoutés en fin de parcours, l'ordre et les titres existants sont gardés ; renseigner ensuite `axe` de chaque direction et placer les nouveaux écrans).
 
 ## 4. Vérifier (boucle obligatoire)
 
@@ -47,6 +48,7 @@ npm run check -- projet/iterations/<itN>/conceptions/<slug>
 1. Corriger chaque défaut (y compris `emplacement`, `directions`, `notes`).
 2. **Ouvrir chaque capture** de `.shots/` et l'évaluer avec la grille de PRINCIPES § 4 ; relire aussi les captures `__notes` (étiquettes lisibles, dans l'écran).
 3. Vérifier que les directions **diffèrent vraiment** (structure ou parcours) ; sinon en refaire une.
+3 bis. Parcourir la conception **dans l'ordre** avec la barre (‹ ›) et en cliquant dans les écrans : chaque étape s'enchaîne logiquement, aucune étape ne double un écran pour une simple direction.
 4. Recommencer jusqu'à zéro défaut et grille satisfaite. Au-delà de 3 passes sans convergence : s'arrêter et exposer le blocage.
 
 ## 5. Publier
@@ -64,7 +66,7 @@ Toute autre ligne dans le diff (`projet/app/`, `projet/kit/`, une itération clo
 
 1. URL : `config.json` → `exposition.url_production` + chemin de l'écran principal (+ `?v=<code>`), sinon `npm run serve` + chemin ; et le hub.
 2. Emplacement (module › écran, point d'entrée).
-3. Directions : code, nom, axe, hypothèse — une ligne chacune.
+3. Parcours : les étapes numérotées (et leur profil) ; directions : code, nom, axe, hypothèse — une ligne chacune.
 4. Ajouts 🟠 et leur raison.
 5. Questions à reporter dans le document de conception.
 6. Résultat du contrôle (zéro défaut) et nombre de captures relues.

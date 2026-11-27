@@ -23,10 +23,10 @@
 - [ ] droits insuffisants
 - [ ] gros volume
 
-## Écrans
-| Fichier | Copié depuis | Plateforme |
-|---|---|---|
-| | `projet/app/…` | desktop / mobile |
+## Parcours (ordre de lecture, repris dans `conception.json` → `ecrans`)
+| N° | Étape (titre) | Profil | Fichier | Copié depuis |
+|---|---|---|---|---|
+| 1 | | | | `projet/app/…` |
 
 ## Directions
 | Code | Nom (`data-variant`) | Axe | Hypothèse | Risque |
