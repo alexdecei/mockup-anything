@@ -1,0 +1,38 @@
+{
+  "titre": "Horaires d'intervention par secteur",
+  "slug": "horaires-secteurs",
+  "iteration": "it1",
+  "statut": "integree",
+  "document_conception": "(exemple fictif)",
+  "elements": [
+    "E7"
+  ],
+  "emplacement": {
+    "module": "Paramétrage",
+    "ecran": "Secteurs",
+    "entree": "menu latéral › Paramétrage › onglet Secteurs",
+    "fichier_app": "desktop/parametrage/secteurs.html"
+  },
+  "ecran_principal": "desktop/parametrage/secteurs.html",
+  "directions": [
+    {
+      "code": "A1",
+      "nom": "colonne-liste",
+      "label": "Colonne dans la liste",
+      "axe": "Liste + panneau"
+    },
+    {
+      "code": "B1",
+      "nom": "onglet-dedie",
+      "label": "Onglet « Horaires » dédié",
+      "axe": "Grille de la semaine"
+    }
+  ],
+  "retenue": "B1",
+  "ecrans": [
+    {
+      "fichier": "desktop/parametrage/secteurs.html",
+      "titre": "Paramétrage — secteurs et horaires (conception)"
+    }
+  ]
+}

@@ -1,14 +1,6 @@
----
-titre: <titre de la conception>
-slug: <slug>
-iteration: <itN>
-document_conception: <lien vers le document de conception>
-elements: <identifiants couverts, ex. E40, E43, E48>
-statut: exploration   # exploration | retenue | livrée
-directions: <n>
----
-
 # <titre de la conception>
+
+> Métadonnées (titre, emplacement, statut, directions, direction retenue) : `conception.json`. Ce README est lu dans le hub et dans la page (« Lire la conception »).
 
 ## Brief
 - Qui :
@@ -16,6 +8,11 @@ directions: <n>
 - Tâche :
 - Fréquence :
 - Erreur la plus grave :
+
+## Emplacement
+- Module › écran (selon `projet/structure.md`) :
+- Point d'entrée (menu, onglet, bouton) :
+- Source de ce choix (document de conception, décision de la PM) :
 
 ## États couverts
 - [ ] nominal (volume réaliste)
@@ -32,9 +29,9 @@ directions: <n>
 | | `projet/app/…` | desktop / mobile |
 
 ## Directions
-| Nom (`data-variant`) | Axe | Hypothèse | Risque |
-|---|---|---|---|
-| | | | |
+| Code | Nom (`data-variant`) | Axe | Hypothèse | Risque |
+|---|---|---|---|---|
+| A1 | | | | |
 
 ## Ajouts 🟠 (non adossés au document de conception)
 | Élément | Raison |

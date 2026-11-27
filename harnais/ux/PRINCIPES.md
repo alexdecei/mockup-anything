@@ -5,7 +5,7 @@
 
 ## 1. Protocole (obligatoire, dans cet ordre)
 
-1. **Lire** `projet/contexte.md` (persona, environnement, ton, liberté de design) et le document de conception.
+1. **Lire** `projet/contexte.md` (persona, environnement, ton, liberté de design), `projet/structure.md` (où se place la conception : REGLES § 4.1) et le document de conception.
 2. **Brief** (5 lignes, dans le README de la conception) :
    - *Qui* : rôle et persona (renvoi à `contexte.md`) ;
    - *Où* : poste de bureau ou terrain ; appareil ; réseau ; contraintes (une main, extérieur, interruptions) ;
@@ -102,7 +102,7 @@ Pour chaque direction : **hypothèse** (« plus rapide pour un expert qui traite
 - Partir des écrans de `projet/app/` : même gabarit, même navigation, mêmes composants. Une conception prolonge l'application, elle ne la redessine pas (sauf liberté « exploratoire »).
 - **Liberté de design** (`contexte.md`) :
   - *strict* : uniquement les composants et motifs existants, même datés. On améliore l'organisation et les libellés, pas le style.
-  - *extensions* : le kit plus de nouveaux composants si nécessaire, dans le même langage visuel, créés dans `projet/conceptions/<slug>/extensions.css` avec les variables du kit, annotés 🟠.
+  - *extensions* : le kit plus de nouveaux composants si nécessaire, dans le même langage visuel, créés dans `…/conceptions/<slug>/extensions.css` avec les variables du kit, annotés 🟠.
   - *exploratoire* : nouveaux motifs autorisés, toujours avec les tokens.
 - Espacements, tailles et couleurs : uniquement les variables du kit. Un écart se règle dans le kit, pas dans l'écran.
 

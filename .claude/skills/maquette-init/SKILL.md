@@ -1,6 +1,6 @@
 ---
 name: maquette-init
-description: Initialise un dépôt de maquettes HTML créé depuis le modèle mockup-anything pour une application donnée (CZ4, CZ3, autre) — pose les questions de configuration (application, personas, ton, UI kit, liberté de design, application de référence, accessibilité, variantes), écrit projet/contexte.md et projet/config.json, construit le kit et lance la première copie de l'existant sur main. À utiliser une fois par dépôt produit, ou pour reprendre une partie de la configuration (« reconfigure le kit », « ajoute un persona »).
+description: Initialise un dépôt de maquettes HTML créé depuis le modèle mockup-anything pour une application donnée (CZ4, CZ3, autre) — pose les questions de configuration (application, personas, ton, UI kit, liberté de design, application de référence, accessibilité, variantes), écrit projet/contexte.md, projet/config.json et projet/structure.md (arborescence de l'application), construit le kit, lance la première copie de l'existant, puis explique la prise en main et propose le skill de chat maquette-depot. À utiliser une fois par dépôt produit, ou pour reprendre une partie de la configuration (« reconfigure le kit », « ajoute un persona »).
 ---
 
 # maquette-init — configurer un dépôt de maquettes
@@ -14,7 +14,7 @@ Lire d'abord `harnais/REGLES.md` et `harnais/ux/PRINCIPES.md` (déjà importés 
    gh repo create <compte>/<code>-maquettes --private --template <compte>/mockup-anything --clone
    ```
    (ou bouton « Use this template » sur GitHub, dépôt **privé**). S'arrêter là.
-2. Branche : `main`. Arbre propre (`git status`).
+2. Branche : `main` (la seule, et la seule exposée). Arbre propre (`git status`).
 3. Si `projet/contexte.md` existe déjà : **mode reprise**. Demander quelle partie reconfigurer (groupes A à F ci-dessous) et ne traiter que celle-là.
 4. `npm run setup` si `node_modules/` est absent (Playwright + axe ; si le téléchargement du navigateur échoue, le contrôle se rabat sur Chrome installé).
 
@@ -104,6 +104,10 @@ Vérifier : `npm run check -- projet/kit` (le kit est dispensé du contrôle des
 - Sinon, URL de recette accessible → reproduire les écrans depuis le navigateur (captures + lecture du DOM), **signaler la copie comme approximative** dans `contexte.md` § 6, aucune donnée réelle.
 - Sinon → `projet/app/` reste vide ; les premières conceptions partiront du kit. Le signaler.
 
+## 4 bis. Structure de l'application (`projet/structure.md`)
+
+Depuis `harnais/modeles/structure.md`, écrire l'arborescence de l'application : gabarit et navigation, **familles / modules / écrans / onglets**, type de chaque écran, point d'entrée, chemin dans `projet/app/` quand l'écran est copié. Section « Où vont les sujets transverses » : où se trouvent le **paramétrage**, l'**administration**, les habilitations, les listes et les fiches. Sources : menus et routes du dépôt de l'application, recette, documentation produit ; chaque ligne porte sa source, le reste est 🟠. C'est ce fichier qui permet au skill `maquette` de placer une conception au bon endroit (REGLES § 4.1).
+
 ## 5. Vérifier, indexer, commiter
 
 ```bash
@@ -115,8 +119,20 @@ git tag ref-$(date +%Y-%m-%d)
 git push -u origin main --tags
 ```
 
-## 6. Rendre
+## 6. Rendre et expliquer la prise en main
 
-- Résumé de la configuration (application, personas, kit et son statut, liberté, référence).
+- Résumé de la configuration (application, personas, kit et son statut, liberté, référence, structure).
 - Liste des 🟠 à compléter, et par qui.
-- Prochaines étapes : maquetter une première conception (`maquette`), configurer l'exposition.
+- **Comment s'en servir** (en 8 lignes au plus, et lien vers la page « Prise en main » du hub, `prise-en-main.html`, générée par `npm run index`) :
+  - trois niveaux : existant (`projet/app/`), maquette globale d'itération (`projet/iterations/itN/app/`), conception (`projet/iterations/itN/conceptions/<slug>/`) ;
+  - codes de direction A1, B1… ; reprise de A = A2 ; `?v=A1` dans l'URL ;
+  - barre du bas : directions, Notes 🟠 (touche N), « Lire la conception » (touche L), liens hub et maquette globale ;
+  - cycle : conception → choix (« on garde B1 ») → intégration dans la maquette globale → synchro après livraison → itération suivante ;
+  - commandes : « maquette la conception … », « synchronise avec le front », « mets à jour le harnais » (`maquette-maj`).
+- **Proposer le skill de chat** `maquette-depot` (skill de compte claude.ai, à jour pour la v2) pour ouvrir ce dépôt depuis une conversation, avec la ligne à ajouter à son tableau « Dépôts » (elle figure aussi dans la page Prise en main) :
+  ```
+  | <Application> | `<compte>/<dépôt>` (privé) | <URL d'exposition> |
+  ```
+  plus 1 ou 2 « particularités à connaître » (liberté de design, nature de l'existant).
+- Exposition : si l'URL s'ouvre sans authentification, **rappeler d'activer Cloudflare Access** (ou l'équivalent) avant tout partage.
+- Prochaines étapes : maquetter une première conception (`maquette`).

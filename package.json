@@ -1,7 +1,7 @@
 {
   "name": "mockup-anything",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Harnais de maquettage HTML piloté par Claude Code : règles UX, sélecteur de directions, vérification automatique, skills.",
   "type": "module",
   "scripts": {
@@ -9,7 +9,8 @@
     "check": "node harnais/tools/check.mjs",
     "index": "node harnais/tools/build-index.mjs",
     "serve": "node harnais/tools/serve.mjs",
-    "exemple": "node harnais/tools/check.mjs --projet harnais/exemple/projet harnais/exemple/projet/app harnais/exemple/projet/conceptions"
+    "maj": "node harnais/tools/maj.mjs",
+    "exemple": "node harnais/tools/build-index.mjs --projet harnais/exemple/projet && node harnais/tools/check.mjs --projet harnais/exemple/projet"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

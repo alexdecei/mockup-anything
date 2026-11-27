@@ -3,25 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Demandes — traitement (conception)</title>
-<link rel="stylesheet" href="../../../../kit/desktop/tokens.css">
-<link rel="stylesheet" href="../../../../kit/desktop/components.css">
-<script src="../../../../../../assets/variants.js" defer></script>
+<title>Demandes à qualifier (conception)</title>
+<link rel="stylesheet" href="../../../../../../kit/desktop/tokens.css">
+<link rel="stylesheet" href="../../../../../../kit/desktop/components.css">
+<script src="../../../../../../../../assets/variants.js" defer></script>
 </head>
 <body>
 <div class="app">
   <nav class="sidebar" aria-label="Navigation principale">
     <div class="brand">Suivi des demandes</div>
     <div class="nav">
-      <a href="#" aria-current="page">Demandes</a>
+      <a href="#" aria-current="page">Demandes <span class="badge badge-warn" data-note="Ajout Claude : compteur des demandes à qualifier dans le menu, non demandé ; utile pour savoir s'il reste du travail sans ouvrir la liste">18</span></a>
       <a href="#">Affectations</a>
-      <a href="#">Paramétrage</a>
+      <a href="../../../../../../app/desktop/parametrage/secteurs.html">Paramétrage</a>
     </div>
   </nav>
   <main class="main">
     <div class="page-head">
       <h1>Demandes à qualifier</h1>
-      <button class="btn btn-primary" type="button">Nouvelle demande</button>
+      <button class="btn btn-primary" type="button" data-note="Repris de l'existant : à confirmer si la création reste sur cet écran une fois la file de qualification en place (question 2 du README)">Nouvelle demande</button>
     </div>
     <form class="toolbar" role="search" aria-label="Filtrer les demandes">
       <div class="field"><label for="q">Rechercher</label><input id="q" class="input" type="search" placeholder="Référence, objet…"></div>
@@ -31,8 +31,8 @@
       <span class="count">18 demandes à qualifier</span>
     </form>
 
-    <!-- Direction 1 : liste dense, actions groupées sur la sélection -->
-    <section data-variant="liste-groupee" data-variant-label="Liste et actions groupées">
+    <!-- A1 : liste dense, actions groupées sur la sélection -->
+    <section data-variant="liste-groupee" data-variant-code="A1" data-variant-label="Liste et actions groupées">
       <div class="toolbar" aria-label="Actions sur la sélection">
         <span class="count">2 sélectionnées</span>
         <div class="btn-group">
@@ -48,12 +48,13 @@
           <tr aria-selected="true"><td><input type="checkbox" checked aria-label="Sélectionner DEM-2026-0411"></td><td><a href="#">DEM-2026-0411</a></td><td>Dépôt sauvage près du parc Bellevue</td><td>Centre</td><td class="num">2</td></tr>
           <tr><td><input type="checkbox" aria-label="Sélectionner DEM-2026-0407"></td><td><a href="#">DEM-2026-0407</a></td><td>Arbre penché sur la voie, allée des Chênes</td><td>Sud</td><td class="num">4</td></tr>
           <tr><td><input type="checkbox" aria-label="Sélectionner DEM-2026-0403"></td><td><a href="#">DEM-2026-0403</a></td><td>Fuite d'eau sur trottoir, rue Pasteur</td><td>Est</td><td class="num">5</td></tr>
+          <tr><td><input type="checkbox" aria-label="Sélectionner DEM-2026-0401"></td><td><a href="#">DEM-2026-0401</a></td><td>Graffiti sur l'abribus de la Gare</td><td>Centre</td><td class="num">6</td></tr>
         </tbody>
       </table>
     </section>
 
-    <!-- Direction 2 : vue partagée, une demande à la fois avec son détail -->
-    <section data-variant="vue-partagee" data-variant-label="Vue partagée (une par une)" class="split">
+    <!-- B1 : vue partagée, une demande à la fois avec son détail -->
+    <section data-variant="vue-partagee" data-variant-code="B1" data-variant-label="Vue partagée (une par une)" class="split">
       <table class="table">
         <thead><tr><th scope="col">Référence</th><th scope="col">Objet</th><th scope="col" class="num">Ancienneté (j)</th></tr></thead>
         <tbody>
@@ -77,11 +78,40 @@
             </div>
           </div>
           <div class="btn-group">
-            <button class="btn" type="button" data-note="Ajout Claude : raccourci non demandé, utile si le gestionnaire traite lui-même">M'affecter</button>
+            <button class="btn" type="button" data-note="Ajout Claude : raccourci non demandé, utile si le gestionnaire traite lui-même la demande">M'affecter</button>
             <button class="btn btn-primary" type="button">Qualifier et passer à la suivante</button>
           </div>
         </div>
       </aside>
+    </section>
+
+    <!-- C1 : file guidée, une demande en plein écran, décisions dans l'ordre -->
+    <section data-variant="file-guidee" data-variant-code="C1" data-variant-label="File guidée">
+      <div class="toolbar" aria-label="Progression dans la file">
+        <span class="count">Demande 1 sur 18 · secteur Nord en premier</span>
+        <div class="btn-group">
+          <button class="btn" type="button">Précédente</button>
+          <button class="btn" type="button" data-note="Ajout Claude : passer une demande sans la qualifier ; à valider, la file pourrait aussi l'imposer">Passer</button>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">DEM-2026-0412 · Éclairage défaillant rue des Tilleuls</div>
+        <div class="panel-body">
+          <dl class="dl">
+            <dt>Reçue le</dt><dd>24/11/2026 à 08:42, par le formulaire en ligne</dd>
+            <dt>Description</dt><dd>Trois lampadaires éteints entre le n° 12 et le n° 30.</dd>
+            <dt>Secteur proposé</dt><dd>Nord (d'après l'adresse)</dd>
+          </dl>
+          <div class="toolbar">
+            <div class="field"><label for="c-secteur">1. Secteur</label><select id="c-secteur" class="select"><option>Nord</option><option>Centre</option></select></div>
+            <div class="field"><label for="c-equipe">2. Équipe</label><select id="c-equipe" class="select"><option>Équipe éclairage</option><option>Équipe voirie Nord</option></select></div>
+            <div class="field"><label for="c-urgence">3. Urgence</label><select id="c-urgence" class="select"><option>Normale</option><option>Urgente</option></select></div>
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-primary" type="button">Qualifier et passer à la suivante</button>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 </div>

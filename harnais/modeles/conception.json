@@ -1,0 +1,18 @@
+{
+  "titre": "",
+  "slug": "",
+  "iteration": "",
+  "statut": "exploration",
+  "document_conception": "",
+  "elements": [],
+  "emplacement": {
+    "module": "",
+    "ecran": "",
+    "entree": "",
+    "fichier_app": ""
+  },
+  "ecran_principal": "",
+  "directions": [],
+  "retenue": null,
+  "ecrans": []
+}

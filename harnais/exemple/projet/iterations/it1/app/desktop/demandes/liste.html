@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demandes — liste (existant)</title>
+<link rel="stylesheet" href="../../../../../kit/desktop/tokens.css">
+<link rel="stylesheet" href="../../../../../kit/desktop/components.css">
+<script src="../../../../../../../assets/variants.js" defer></script>
+</head>
+<body>
+<div class="app">
+  <nav class="sidebar" aria-label="Navigation principale">
+    <div class="brand">Suivi des demandes</div>
+    <div class="nav">
+      <a href="#" aria-current="page">Demandes</a>
+      <a href="#">Affectations</a>
+      <a href="../parametrage/secteurs.html">Paramétrage</a>
+    </div>
+  </nav>
+  <main class="main">
+    <div class="page-head">
+      <h1>Demandes</h1>
+      <button class="btn btn-primary" type="button">Nouvelle demande</button>
+    </div>
+    <form class="toolbar" role="search" aria-label="Filtrer les demandes">
+      <div class="field"><label for="q">Rechercher</label><input id="q" class="input" type="search" placeholder="Référence, objet…"></div>
+      <div class="field"><label for="statut">Statut</label>
+        <select id="statut" class="select"><option>Tous</option><option>À qualifier</option><option>En cours</option><option>Close</option></select>
+      </div>
+      <span class="count">124 demandes</span>
+    </form>
+    <table class="table">
+      <thead><tr><th scope="col">Référence</th><th scope="col">Objet</th><th scope="col">Secteur</th><th scope="col">Reçue le</th><th scope="col">Statut</th></tr></thead>
+      <tbody>
+        <tr><td><a href="#">DEM-2026-0412</a></td><td>Éclairage défaillant rue des Tilleuls</td><td>Nord</td><td>24/11/2026</td><td><span class="badge badge-warn">À qualifier</span></td></tr>
+        <tr><td><a href="#">DEM-2026-0411</a></td><td>Dépôt sauvage près du parc Bellevue</td><td>Centre</td><td>24/11/2026</td><td><span class="badge badge-warn">À qualifier</span></td></tr>
+        <tr><td><a href="#">DEM-2026-0409</a></td><td>Banc endommagé place du Marché</td><td>Centre</td><td>23/11/2026</td><td><span class="badge badge-info">En cours</span></td></tr>
+        <tr><td><a href="#">DEM-2026-0405</a></td><td>Nid-de-poule avenue de la Gare</td><td>Sud</td><td>22/11/2026</td><td><span class="badge badge-info">En cours</span></td></tr>
+        <tr><td><a href="#">DEM-2026-0398</a></td><td>Signalisation effacée chemin des Écoles</td><td>Est</td><td>20/11/2026</td><td><span class="badge badge-success">Close</span></td></tr>
+      </tbody>
+    </table>
+  </main>
+</div>
+</body>
+</html>

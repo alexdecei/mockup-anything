@@ -1,0 +1,10 @@
+{
+  "titre": "Itération 1 (exemple)",
+  "statut": "en cours",
+  "date": "2026-11-27",
+  "entree_globale": "desktop/demandes/liste.html",
+  "conceptions": [
+    "traitement-demandes",
+    "horaires-secteurs"
+  ]
+}

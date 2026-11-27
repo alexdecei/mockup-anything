@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="maquette-direction" content="onglet-dedie">
+<meta name="maquette-integration" content="horaires-secteurs">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paramétrage — secteurs et horaires (conception)</title>
+<link rel="stylesheet" href="../../../../../kit/desktop/tokens.css">
+<link rel="stylesheet" href="../../../../../kit/desktop/components.css">
+<script src="../../../../../../../assets/variants.js" defer></script>
+</head>
+<body>
+<div class="app">
+  <nav class="sidebar" aria-label="Navigation principale">
+    <div class="brand">Suivi des demandes</div>
+    <div class="nav">
+      <a href="../demandes/liste.html">Demandes</a>
+      <a href="#">Affectations</a>
+      <a href="./secteurs.html" aria-current="page">Paramétrage</a>
+    </div>
+  </nav>
+  <main class="main">
+    <div class="page-head">
+      <h1>Paramétrage · Secteurs</h1>
+      <button class="btn btn-primary" type="button">Nouveau secteur</button>
+    </div>
+    <nav class="toolbar" aria-label="Rubriques du paramétrage">
+      <a class="btn" href="./secteurs.html" aria-current="page">Secteurs</a>
+      <a class="btn" href="#">Équipes</a>
+      <a class="btn" href="#">Catégories de demande</a>
+    </nav>
+
+    <!-- A1 : colonne d'horaires dans la liste existante, édition dans un panneau -->
+    <section data-variant="colonne-liste" data-variant-code="A1" data-variant-label="Colonne dans la liste" class="split">
+      <table class="table">
+        <thead><tr><th scope="col">Secteur</th><th scope="col">Équipe par défaut</th><th scope="col">Horaires d'intervention</th><th scope="col">Actif</th></tr></thead>
+        <tbody>
+          <tr aria-selected="true"><td>Nord</td><td>Équipe voirie Nord</td><td>Lun.–ven. · 7 h 30–16 h 30</td><td><span class="badge badge-success">Oui</span></td></tr>
+          <tr><td>Centre</td><td>Équipe centre-ville</td><td>Lun.–sam. · 7 h–19 h</td><td><span class="badge badge-success">Oui</span></td></tr>
+          <tr><td>Sud</td><td>Équipe voirie Sud</td><td>Lun.–ven. · 7 h 30–16 h 30</td><td><span class="badge badge-success">Oui</span></td></tr>
+          <tr><td>Est</td><td>Équipe voirie Est</td><td>Lun.–ven. · 8 h–17 h</td><td><span class="badge badge-success">Oui</span></td></tr>
+        </tbody>
+      </table>
+      <aside class="panel" aria-label="Horaires du secteur Nord">
+        <div class="panel-head">Secteur Nord · horaires d'intervention</div>
+        <div class="panel-body">
+          <div class="toolbar">
+            <div class="field"><label for="a-jours">Jours</label><select id="a-jours" class="select"><option>Lundi au vendredi</option><option>Lundi au samedi</option></select></div>
+          </div>
+          <div class="toolbar">
+            <div class="field"><label for="a-debut">Début</label><input id="a-debut" class="input" type="time" value="07:30"></div>
+            <div class="field"><label for="a-fin">Fin</label><input id="a-fin" class="input" type="time" value="16:30"></div>
+          </div>
+          <div class="btn-group"><button class="btn btn-primary" type="button">Enregistrer les horaires</button></div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- B1 : onglet dédié, grille de la semaine par secteur -->
+    <section data-variant="onglet-dedie" data-variant-code="B1" data-variant-label="Onglet « Horaires » dédié">
+      <p class="muted">Rubrique « Horaires » ajoutée aux onglets du paramétrage : une ligne par secteur, une colonne par jour.</p>
+      <table class="table">
+        <thead><tr><th scope="col">Secteur</th><th scope="col">Lundi</th><th scope="col">Mardi</th><th scope="col">Mercredi</th><th scope="col">Jeudi</th><th scope="col">Vendredi</th><th scope="col">Samedi</th></tr></thead>
+        <tbody>
+          <tr><td>Nord</td><td>7 h 30–16 h 30</td><td>7 h 30–16 h 30</td><td>7 h 30–16 h 30</td><td>7 h 30–16 h 30</td><td>7 h 30–16 h 30</td><td class="muted">Fermé</td></tr>
+          <tr><td>Centre</td><td>7 h–19 h</td><td>7 h–19 h</td><td>7 h–19 h</td><td>7 h–19 h</td><td>7 h–19 h</td><td>8 h–12 h</td></tr>
+          <tr><td>Sud</td><td>7 h 30–16 h 30</td><td>7 h 30–16 h 30</td><td>7 h 30–16 h 30</td><td>7 h 30–16 h 30</td><td>7 h 30–16 h 30</td><td class="muted">Fermé</td></tr>
+          <tr><td>Est</td><td>8 h–17 h</td><td>8 h–17 h</td><td>8 h–17 h</td><td>8 h–17 h</td><td>8 h–17 h</td><td class="muted">Fermé</td></tr>
+        </tbody>
+      </table>
+      <div class="btn-group"><button class="btn btn-primary" type="button" data-note="Ajout Claude : enregistrement global de la grille ; le document ne dit pas si chaque cellule s'enregistre seule">Enregistrer la grille</button></div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

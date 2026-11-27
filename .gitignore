@@ -4,3 +4,7 @@ node_modules
 .env
 .env.*
 *.local.*
+# Hub de l'exemple (généré par npm run exemple)
+harnais/exemple/index.html
+harnais/exemple/prise-en-main.html
+harnais/exemple/404.html

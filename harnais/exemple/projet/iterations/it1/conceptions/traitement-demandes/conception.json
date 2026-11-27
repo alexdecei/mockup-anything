@@ -1,0 +1,49 @@
+{
+  "titre": "Qualifier les demandes entrantes",
+  "slug": "traitement-demandes",
+  "iteration": "it1",
+  "statut": "exploration",
+  "document_conception": "(exemple fictif)",
+  "elements": [
+    "E1",
+    "E2"
+  ],
+  "emplacement": {
+    "module": "Demandes",
+    "ecran": "Liste des demandes",
+    "entree": "menu latéral › Demandes",
+    "fichier_app": "desktop/demandes/liste.html"
+  },
+  "ecran_principal": "desktop/demandes/liste.html",
+  "directions": [
+    {
+      "code": "A1",
+      "nom": "liste-groupee",
+      "label": "Liste et actions groupées",
+      "axe": "Traitement par lot"
+    },
+    {
+      "code": "B1",
+      "nom": "vue-partagee",
+      "label": "Vue partagée (une par une)",
+      "axe": "Un par un, liste visible"
+    },
+    {
+      "code": "C1",
+      "nom": "file-guidee",
+      "label": "File guidée",
+      "axe": "Un par un, file imposée"
+    }
+  ],
+  "retenue": null,
+  "ecrans": [
+    {
+      "fichier": "desktop/demandes/liste--vide.html",
+      "titre": "Demandes à qualifier — état vide (conception)"
+    },
+    {
+      "fichier": "desktop/demandes/liste.html",
+      "titre": "Demandes à qualifier (conception)"
+    }
+  ]
+}
