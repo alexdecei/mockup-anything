@@ -49,11 +49,15 @@ export const rangIteration = (nom) => Number((String(nom).match(/(\d+)/) || [0, 
 /** Directions déclarées dans un HTML : [{ nom, label, code }] dans l'ordre d'apparition. */
 export function directionsHtml(texte) {
   const map = new Map();
-  for (const m of texte.matchAll(/<[a-z][^>]*\sdata-variant\s*=\s*(["'])([^"']*)\1[^>]*>/gi)) {
+  // Les valeurs d'attribut peuvent contenir l'autre guillemet (« Question d'abord ») ou un « > ».
+  const VAL = `(?:"([^"]*)"|'([^']*)')`;
+  const TAG = new RegExp(`<[a-z](?:[^>"']|"[^"]*"|'[^']*')*\\sdata-variant\\s*=\\s*${VAL}(?:[^>"']|"[^"]*"|'[^']*')*>`, 'gi');
+  const attr = (tag, n) => { const x = tag.match(new RegExp(`\\s${n}\\s*=\\s*${VAL}`, 'i')); return x ? (x[1] ?? x[2]) : null; };
+  for (const m of texte.matchAll(TAG)) {
     const tag = m[0];
-    const noms = m[2].split(/\s+/).filter(Boolean);
-    const label = (tag.match(/data-variant-label\s*=\s*(["'])([^"']*)\1/i) || [])[2];
-    const code = (tag.match(/data-variant-code\s*=\s*(["'])([^"']*)\1/i) || [])[2];
+    const noms = (m[1] ?? m[2]).split(/\s+/).filter(Boolean);
+    const label = attr(tag, 'data-variant-label');
+    const code = attr(tag, 'data-variant-code');
     for (const nom of noms) {
       const d = map.get(nom) || { nom, label: null, code: null };
       if (noms.length === 1) { d.label ||= label || null; d.code ||= code || null; }

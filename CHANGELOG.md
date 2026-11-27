@@ -2,6 +2,10 @@
 
 Chaque version du harnais est décrite ici. Le skill `maquette-maj` lit ce fichier et applique les migrations de `harnais/migrations/<version>.mjs`.
 
+## 2.0.1 — 2026-11-27
+
+- Correctif : un libellé ou un code de direction contenant l'autre guillemet (ex. `data-variant-label="Question d'abord"`) n'était pas lu par les outils (hub, `conception.json`, contrôle) ; le nom technique s'affichait à la place. Après mise à jour : `node harnais/tools/conception.mjs maj <slug>` rafraîchit les libellés d'une conception.
+
 ## 2.0.0 — 2026-11-27
 
 Le harnais devient un mini-outil. **Migration de structure** (`harnais/migrations/2.0.0.mjs`).

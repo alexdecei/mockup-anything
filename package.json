@@ -1,7 +1,7 @@
 {
   "name": "mockup-anything",
   "private": true,
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Harnais de maquettage HTML piloté par Claude Code : règles UX, sélecteur de directions, vérification automatique, skills.",
   "type": "module",
   "scripts": {
